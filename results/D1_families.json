@@ -126,6 +126,76 @@
    "bh_q": 0.058392485861539445,
    "ko_dic": -0.0075,
    "verdict": "Weak"
+  },
+  {
+   "family": "opening_candle",
+   "n_feats": 4,
+   "best_feature": "or_clv",
+   "ic": -0.016976805804265454,
+   "ic_t": -2.8328388892694942,
+   "bh_q": 0.058392485861539445,
+   "ko_dic": -0.0034,
+   "verdict": "Weak"
+  },
+  {
+   "family": "lod_hod",
+   "n_feats": 3,
+   "best_feature": "lod_atr",
+   "ic": -0.01932921663713937,
+   "ic_t": -3.3914007300606293,
+   "bh_q": 0.045893989848838856,
+   "ko_dic": -0.0087,
+   "verdict": "Helps"
+  },
+  {
+   "family": "or_volume",
+   "n_feats": 2,
+   "best_feature": "or_v_dollar",
+   "ic": -0.00854173157582697,
+   "ic_t": -1.860700899218326,
+   "bh_q": 0.17038124753107028,
+   "ko_dic": -0.0037,
+   "verdict": "Weak"
+  },
+  {
+   "family": "gap_intraday",
+   "n_feats": 3,
+   "best_feature": "gap_filled",
+   "ic": 0.004356159956279305,
+   "ic_t": 1.0285493825534961,
+   "bh_q": 0.45553721111397394,
+   "ko_dic": -0.0065,
+   "verdict": "Weak"
+  },
+  {
+   "family": "market_intraday",
+   "n_feats": 7,
+   "best_feature": "sec_or_ret",
+   "ic": -0.007223616541229825,
+   "ic_t": -1.145591830056968,
+   "bh_q": 0.4157407308543945,
+   "ko_dic": 0.0003,
+   "verdict": "No edge"
+  },
+  {
+   "family": "periodicity",
+   "n_feats": 1,
+   "best_feature": "rest_mean20",
+   "ic": 0.0016786668153876347,
+   "ic_t": 0.20718815625223547,
+   "bh_q": 0.9043762703955462,
+   "ko_dic": -0.009,
+   "verdict": "Weak"
+  },
+  {
+   "family": "premarket",
+   "n_feats": 4,
+   "best_feature": "pm_ret",
+   "ic": -0.013669557764718064,
+   "ic_t": -1.4620903384738773,
+   "bh_q": 0.2874329118954888,
+   "ko_dic": -0.0087,
+   "verdict": "Weak"
   }
  ],
  "univariate": {

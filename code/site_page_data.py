@@ -179,6 +179,21 @@ FAM_ROWS = [  # (label, owner_asked, family key in D1h study, literature line)
 RANGE_TOP = None
 
 
+_HOLD = {}
+
+
+def hold_ic(decision, feat):
+    """Descriptive hold-out daily IC of one feature vs the rest-of-day excess label (models already frozen)."""
+    if decision not in _HOLD:
+        p = RES / f"{decision}_holdout_scores.parquet"
+        _HOLD[decision] = pd.read_parquet(p) if p.exists() else None
+    h = _HOLD[decision]
+    if h is None or feat not in h:
+        return None, None
+    ic = ek.daily_ic(h[feat].to_numpy(np.float64), h.y.to_numpy(np.float64), h.date.to_numpy())
+    return float(ic.mean()), float(ek.nw_t(ic.to_numpy()))
+
+
 def feature_verdicts():
     fam = {f["family"]: f for f in (J("D1h_families.json") or {}).get("families", [])}
     fam1 = {f["family"]: f for f in (J("D1_families.json") or {}).get("families", [])}
@@ -198,15 +213,24 @@ def feature_verdicts():
             out.append({"family": label, "owner_asked": owner, "lit": lit[:90], "ic": None, "ic_t": None, "ko_dic": None,
                         "verdict": "Not measurable", "note": "not in this decision's feature set", "range_verdict": rv})
             continue
-        note = f"{src}: best {f['best_feature']} (BH q {f['bh_q']:.2g}); dev 2023–25 daily IC"
+        dec = "D1h" if key in fam else "D1"
+        hic, ht = hold_ic(dec, f["best_feature"]) if f.get("best_feature") else (None, None)
+        note = f"{src}: best feature {f['best_feature']} (dev BH q {f['bh_q']:.2g}); verdict from the dev-period study"
         if key in ("gap", "candles", "chart_patterns", "ohlc_shape") and key in d0:
             note += f" · open-print model (10 y): {d0[key]['verdict']}"
         if key == "gap":
             note += " — the open-print 'Helps' is the opening-auction bounce (gone by 09:35)"
         if key == "lod_hod":
             note += " · as a stop at 10:30 it is hit 52–71% of the time; stop books lose more"
-        out.append({"family": label, "owner_asked": owner, "lit": lit[:90], "ic": r(f["ic"], 4), "ic_t": r(f["ic_t"], 2),
-                    "ko_dic": r(-f["ko_dic"], 4), "verdict": f["verdict"], "note": note[:220], "range_verdict": rv})
+        verdict = f["verdict"]
+        if dec == "D1":     # 10:00 ET champion is a seeded tree model: knock-outs smaller than the seed spread carry no signal
+            sn = J("D1_seed_noise.json") or {}
+            spread = sn.get("seed_spread")
+            if spread is not None and abs(f["ko_dic"]) < spread:
+                verdict = "Weak" if f["bh_q"] < 0.05 else "No edge"
+                note += f" · knock-out {(-f['ko_dic']):+.4f} is inside the seed-noise band ±{spread:.3f}, so only the univariate test counts"
+        out.append({"family": label, "owner_asked": owner, "lit": lit[:90], "ic": r(hic, 4), "ic_t": r(ht, 2),
+                    "ko_dic": r(-f["ko_dic"], 4), "verdict": verdict, "note": note[:240], "range_verdict": rv})
     return out
 
 

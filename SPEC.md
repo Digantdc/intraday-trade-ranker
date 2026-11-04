@@ -91,3 +91,20 @@ Kept in validation/CHALLENGE_LOG.md (independent lane).
 
 ## §8 Pre-registration
 sha256 of §1–§5 recorded in state/PREREG.sha256 before any hold-out read.
+
+## §9 Deviations after the freeze (documented; none touched a hold-out before its single read)
+1. Data (G1, before modelling): TradingView anonymous intraday bars are Cboe-venue prints → official open rebuilt as
+   previous last print × (1 + official gap); dollar distances on the intraday scale (daily panel is dividend-adjusted);
+   stop books reported with optimistic (Cboe-only) and conservative (official low/high) bounds.
+2. Universe for D1 (10:00 ET) = top ~1,500 names by liquidity (pull scope after a TradingView rate-limit ban); D1h keeps
+   the SPEC universe.
+3. Dev grids subsampled training sessions with a fixed seed (D0 40%, D1h 50%), identical for every candidate; champions
+   refit on all dev data.
+4. R1 baseline book: long every green / short every red stock-in-play (variable k), not a fixed top/bottom-10 (bug fix
+   before the D1h hold-out was scored).
+5. D1h hold-out stage re-run once after a reporting crash (best-rule tracker initialised at −9 bp); champion, seeds and
+   data unchanged, scores identical by construction (experiments.log).
+6. Family verdicts for the 10:00 ET model: knock-outs inside the seed-noise band (±0.010 IC, results/D1_seed_noise.json)
+   are ignored; verdict from the univariate BH test only.
+7. Added after the freeze as descriptive checks (no gate): D0 entry-delay and shared-noise tests, D2 published-rule
+   check, cost ×1.5/×2 and Reg SHO 201 sensitivity, hold-out univariate ICs on the page.

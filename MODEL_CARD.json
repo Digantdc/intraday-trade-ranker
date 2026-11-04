@@ -24,7 +24,11 @@
   ],
   "output_short": "Daily top/bottom-10 SHADOW list (no orders)",
   "horizon": "Same day (10:30 ET → close)",
-  "universe": "US stocks ≥ $10M/day and ≥ $5 (~2,300 names), 2023 → (intraday survivorship)"
+  "universe": "US stocks ≥ $10M/day and ≥ $5 (~2,300 names), 2023 → (intraday survivorship)",
+  "surface": {
+   "tab": "Model Hub",
+   "face": "Outputs"
+  }
  },
  "perf_class": "ranker",
  "horizon_sessions": 1,
@@ -235,15 +239,24 @@
   "conditions": [
    {
     "id": "C1",
-    "text": "Shadow scoring only; no orders."
+    "text": "Shadow scoring only; no orders.",
+    "owner": "Digant",
+    "due": "ongoing",
+    "status": "standing"
    },
    {
     "id": "C2",
-    "text": "V1 for stops/size only; suspend if it trails the ATR baseline two months running."
+    "text": "V1 for stops/size only; suspend if it trails the ATR baseline two months running.",
+    "owner": "Digant",
+    "due": "ongoing",
+    "status": "standing"
    },
    {
     "id": "C3",
-    "text": "Re-submission needs ≥ 120 shadow sessions, a consolidated intraday feed and a new hashed pre-registration."
+    "text": "Re-submission needs ≥ 120 shadow sessions, a consolidated intraday feed and a new hashed pre-registration.",
+    "owner": "Digant",
+    "due": "2027-05-31",
+    "status": "open"
    }
   ],
   "observations": [

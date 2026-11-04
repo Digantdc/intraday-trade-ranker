@@ -11,7 +11,7 @@ cd "$P" || exit 1
 LOG="$P/state/shadow.log"
 ts() { date '+%Y-%m-%d %H:%M:%S %Z'; }
 echo "[$(ts)] run_shadow start (pid $$)" >> "$LOG"
-python3 -W ignore -u code/shadow_d1h.py "$@" >> "$LOG" 2>&1
+python3 -W ignore -u code/shadow_d1h.py "$@" >> "$P/state/shadow_stdout.log" 2>&1
 rc=$?
 if [ $rc -eq 0 ] && [ -f code/site_page_data.py ]; then
   python3 -W ignore -u code/site_page_data.py >> "$LOG" 2>&1 || echo "[$(ts)] page data refresh failed (non-fatal)" >> "$LOG"
