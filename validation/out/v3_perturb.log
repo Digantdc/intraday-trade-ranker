@@ -1,0 +1,116 @@
+20:47:05 167 symbols, 25 scrambled sessions, 24,558 bars scrambled
+20:47:05 bars 60r: 403,989 rows, 167 symbols, 2025-06-02..2026-11-02
+20:47:06 name-days with complete opening range + close: 57,064
+20:47:18 daily universe cells in window: 42,289
+20:47:18 joined: 42,283 name-days, 150 names, median 120/day
+20:47:18 QA Cboe first print vs official-open estimate: median 20.2 bp, >0.5% 21.6%, >2% 0.70% · dividend factor median 1.0001 p95 1.0157
+20:47:19 wrote d1h_orig.parquet: 42,283 rows x 117 cols, 356 sessions 2025-06-03..2026-10-30 · qa_bad 1.46% · 14s
+                    mean       50%       std
+y              -0.000165 -0.000365  0.018038
+y_rest         -0.000235 -0.000260  0.018959
+r_long_stop    -0.005395 -0.004221  0.015914
+r_short_stop   -0.005228 -0.003898  0.016717
+long_stop_hit   0.713313  1.000000  0.452220
+short_stop_hit  0.699761  1.000000  0.458367
+y_rng           0.024680  0.018938  0.019932
+or_rvol         1.079226  0.792426  1.394508
+lod_atr         0.317189  0.246422  0.306013
+cost_bp         8.314202  8.449640  3.799073
+20:47:20 bars 60r: 403,989 rows, 167 symbols, 2025-06-02..2026-11-02
+20:47:20 name-days with complete opening range + close: 57,064
+20:47:26 daily universe cells in window: 42,289
+20:47:26 joined: 42,283 name-days, 150 names, median 120/day
+20:47:26 QA Cboe first print vs official-open estimate: median 22.7 bp, >0.5% 26.9%, >2% 6.57% · dividend factor median 1.0001 p95 1.0266
+20:47:27 wrote d1h_pert.parquet: 42,283 rows x 117 cols, 356 sessions 2025-06-03..2026-10-30 · qa_bad 5.13% · 7s
+                    mean       50%       std
+y              -0.001506 -0.000541  0.029217
+y_rest         -0.000224 -0.000286  0.024591
+r_long_stop    -0.005662 -0.004431  0.016304
+r_short_stop   -0.005619 -0.004133  0.017117
+long_stop_hit   0.714803  1.000000  0.451514
+short_stop_hit  0.703592  1.000000  0.456678
+y_rng           0.034334  0.020117  0.040327
+or_rvol         1.079226  0.792426  1.394508
+lod_atr         0.370180  0.254944  0.498456
+cost_bp         8.314202  8.449640  3.799073
+{
+ "symbols": 167,
+ "scrambled_sessions": [
+  "2026-01-02",
+  "2026-01-06",
+  "2026-01-16",
+  "2026-01-27",
+  "2026-02-25",
+  "2026-04-01",
+  "2026-04-09",
+  "2026-04-14",
+  "2026-04-21",
+  "2026-04-22",
+  "2026-05-19",
+  "2026-06-25",
+  "2026-07-10",
+  "2026-07-16",
+  "2026-07-22",
+  "2026-08-05",
+  "2026-08-28",
+  "2026-08-31",
+  "2026-09-03",
+  "2026-09-14",
+  "2026-09-21",
+  "2026-09-25",
+  "2026-09-30",
+  "2026-10-09",
+  "2026-10-20"
+ ],
+ "bars_scrambled": 24558,
+ "rows_on_scrambled_sessions": 3124,
+ "rows_lost_in_perturbed_build": 0,
+ "model_features_checked": 72,
+ "model_features_changed": {
+  "or_ret": 248,
+  "or_ret_atr": 248,
+  "or_rng_atr": 248,
+  "or_clv": 222,
+  "or_body": 245,
+  "or_upw": 226,
+  "or_loww": 221,
+  "lod_atr": 239,
+  "hod_atr": 248,
+  "lod_pct": 106,
+  "gap_filled": 93,
+  "gap_hold": 183,
+  "vwap_dist_atr": 247,
+  "rest_mean20": 2731,
+  "spy_on_or": 248,
+  "rel_or": 248,
+  "rel_sec": 248,
+  "or_breadth": 248
+ },
+ "non_feature_columns_changed": {
+  "c_close": 3124,
+  "h_off": 3124,
+  "l_off": 3124,
+  "long_stop_hit": 951,
+  "long_stop_hit_opt": 1524,
+  "o": 248,
+  "o_est": 248,
+  "or_h": 134,
+  "or_l": 106,
+  "prev_c_off": 248,
+  "qa_bad": 134,
+  "r_long_stop": 1053,
+  "r_long_stop_opt": 1672,
+  "r_short_stop": 1080,
+  "r_short_stop_opt": 1687,
+  "rest_h": 3124,
+  "rest_l": 3124,
+  "short_stop_hit": 1003,
+  "short_stop_hit_opt": 1542,
+  "spy_rest": 3124,
+  "y": 3124,
+  "y_rest": 3124,
+  "y_rng": 3124
+ },
+ "rowset_equal": true,
+ "verdict": "FAIL"
+}

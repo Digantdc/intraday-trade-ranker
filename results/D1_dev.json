@@ -1,0 +1,257 @@
+{
+ "decision": "D1",
+ "feats": [
+  "clv1",
+  "body1",
+  "upwick1",
+  "lowwick1",
+  "rng1_atr",
+  "clv_mean5",
+  "atr_pct",
+  "rv20",
+  "atr_ratio_5_20",
+  "c_doji",
+  "c_hammer",
+  "c_star",
+  "c_bull_engulf",
+  "c_bear_engulf",
+  "c_inside",
+  "c_nr7",
+  "c_marubozu",
+  "brk20",
+  "dist20h_atr",
+  "dist20l_atr",
+  "compress5_20",
+  "flag_proxy",
+  "higher_lows",
+  "gap",
+  "gap_atr",
+  "gap_x",
+  "e_rxn",
+  "e_days_since",
+  "e_gap_rxn",
+  "r1",
+  "r5",
+  "r20",
+  "r60",
+  "r120",
+  "ma20_atr",
+  "ma50_atr",
+  "ma200_atr",
+  "dist52wh",
+  "rvol1",
+  "log_dv20",
+  "on_mean20",
+  "id_mean20",
+  "spy_gap",
+  "spy_r1",
+  "vix",
+  "vix_chg1",
+  "or_ret",
+  "or_ret_atr",
+  "or_rng_atr",
+  "or_clv",
+  "or_body",
+  "or_upw",
+  "or_loww",
+  "or_rvol",
+  "lod_atr",
+  "hod_atr",
+  "lod_pct",
+  "gap_i",
+  "gap_filled",
+  "gap_hold",
+  "vwap_dist_atr",
+  "rel_or",
+  "rel_sec",
+  "spy_or_ret",
+  "qqq_or_ret",
+  "iwm_or_ret",
+  "spy_on_or",
+  "vix_or_chg",
+  "sec_or_ret",
+  "or_breadth",
+  "rest_mean20",
+  "or_v_dollar",
+  "pm_rvol",
+  "pm_rng_atr",
+  "pm_ret",
+  "pm_v_dollar"
+ ],
+ "sub_frac": 1.0,
+ "folds": [
+  "2025-07",
+  "2025-08",
+  "2025-09",
+  "2025-10",
+  "2025-11",
+  "2025-12",
+  "2026-01",
+  "2026-02",
+  "2026-03"
+ ],
+ "models": [
+  {
+   "kind": "ridge",
+   "params": {
+    "alpha": 1
+   },
+   "ic_mean": 0.018075508193012388,
+   "ic_t": 1.6748540628757607,
+   "ls10_bp": -13.075304243299696
+  },
+  {
+   "kind": "ridge",
+   "params": {
+    "alpha": 10
+   },
+   "ic_mean": 0.018045663109746868,
+   "ic_t": 1.6696636130051936,
+   "ls10_bp": -13.045554055107964
+  },
+  {
+   "kind": "ridge",
+   "params": {
+    "alpha": 100
+   },
+   "ic_mean": 0.017772495779670647,
+   "ic_t": 1.6260233915573434,
+   "ls10_bp": -12.897675938076443
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "max_depth": 3,
+    "eta": 0.03,
+    "min_child_weight": 50
+   },
+   "ic_mean": 0.01966024734401769,
+   "ic_t": 2.2852356636297153,
+   "ls10_bp": -3.607894778251648
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "max_depth": 3,
+    "eta": 0.03,
+    "min_child_weight": 200
+   },
+   "ic_mean": 0.016523331856850284,
+   "ic_t": 1.996463480022553,
+   "ls10_bp": -11.35627465777927
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "max_depth": 3,
+    "eta": 0.1,
+    "min_child_weight": 50
+   },
+   "ic_mean": 0.02961759169079056,
+   "ic_t": 4.442636259652194,
+   "ls10_bp": -5.782530148824056
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "max_depth": 3,
+    "eta": 0.1,
+    "min_child_weight": 200
+   },
+   "ic_mean": 0.028994928363061008,
+   "ic_t": 4.4196043986392874,
+   "ls10_bp": -5.226095570458306
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "max_depth": 5,
+    "eta": 0.03,
+    "min_child_weight": 50
+   },
+   "ic_mean": 0.01591786571932838,
+   "ic_t": 2.195567462960927,
+   "ls10_bp": -11.617065164777967
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "max_depth": 5,
+    "eta": 0.03,
+    "min_child_weight": 200
+   },
+   "ic_mean": 0.01736092865177302,
+   "ic_t": 2.5234339352712993,
+   "ls10_bp": -13.040057058135668
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "max_depth": 5,
+    "eta": 0.1,
+    "min_child_weight": 50
+   },
+   "ic_mean": 0.02592625808502267,
+   "ic_t": 4.161385321475563,
+   "ls10_bp": 1.3923247996717691
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "max_depth": 5,
+    "eta": 0.1,
+    "min_child_weight": 200
+   },
+   "ic_mean": 0.016860830013433213,
+   "ic_t": 2.6323273114647368,
+   "ls10_bp": -2.8552657763163247
+  },
+  {
+   "kind": "hgb",
+   "params": {
+    "max_depth": 3
+   },
+   "ic_mean": 0.02090472803121481,
+   "ic_t": 3.4953897239604936,
+   "ls10_bp": 4.312402831183539
+  },
+  {
+   "kind": "hgb",
+   "params": {
+    "max_depth": null
+   },
+   "ic_mean": 0.019123934223231782,
+   "ic_t": 2.307996054698602,
+   "ls10_bp": -7.423321512010363
+  },
+  {
+   "kind": "mlp",
+   "params": {
+    "alpha": 0.0001
+   },
+   "ic_mean": 0.011474818900652958,
+   "ic_t": 1.0182142586408263,
+   "ls10_bp": -2.7371358474095664
+  },
+  {
+   "kind": "mlp",
+   "params": {
+    "alpha": 0.01
+   },
+   "ic_mean": -0.00040958256823789437,
+   "ic_t": -0.037705900320651305,
+   "ls10_bp": -14.764705022176107
+  }
+ ],
+ "champion": {
+  "kind": "xgb",
+  "params": {
+   "max_depth": 3,
+   "eta": 0.1,
+   "min_child_weight": 50
+  },
+  "ic_mean": 0.02961759169079056,
+  "ic_t": 4.442636259652194,
+  "ls10_bp": -5.782530148824056
+ }
+}

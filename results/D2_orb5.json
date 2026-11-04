@@ -1,0 +1,47 @@
+{
+ "rule": "5-min ORB on stocks in play (Zarattini, Barbon & Aziz 2024), as published; Cboe-venue 5-min bars",
+ "period": [
+  "2026-06-29",
+  "2026-10-30"
+ ],
+ "n_sessions": 72,
+ "n_trades": 948,
+ "stop_rate": 89.1,
+ "per_trade_gross_bp": -13.3,
+ "per_trade_net_bp": -31.1,
+ "daily_net": {
+  "mean_bp": -28.92,
+  "t": -7.71,
+  "sharpe": -14.96,
+  "hit": 13.9,
+  "months_pos": 0.0,
+  "n_days": 72,
+  "n_months": 5
+ },
+ "daily_r_mult_mean": -0.86,
+ "daily_r_mult_t": -8.18,
+ "long": {
+  "n": 488,
+  "net_bp": -32.5
+ },
+ "short": {
+  "n": 460,
+  "net_bp": -29.6
+ },
+ "optimistic": {
+  "stop_rate": 79.6,
+  "per_trade_gross_bp": 17.4,
+  "per_trade_net_bp": 0.1,
+  "daily_net": {
+   "mean_bp": -2.01,
+   "t": -0.41,
+   "sharpe": -0.72,
+   "hit": 40.3,
+   "months_pos": 40.0,
+   "n_days": 72,
+   "n_months": 5
+  },
+  "r_mult_mean": -0.071
+ },
+ "note": "Descriptive only (~60 sessions after warm-up): too short for a verdict; not a gate. Headline numbers = conservative fills (stop touch inside the entry bar counts); 'optimistic' = stops from the next bar."
+}

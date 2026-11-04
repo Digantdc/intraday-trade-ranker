@@ -1,0 +1,371 @@
+{
+ "id": "M-030",
+ "name": "Intraday Trade Ranker",
+ "slug": "intraday-trade-ranker",
+ "category": "Equity · cross-sectional ML · intraday (10:30 ET → close) ranking · US",
+ "asset_class": "US equities (SHADOW only)",
+ "summary": {
+  "region": [
+   "US"
+  ],
+  "scope": "single-country",
+  "problem": "Which liquid US stocks to day-trade after the first hour: ranked at 10:30 ET, long/short, exit at the close. Shadow only.",
+  "method": "Ridge regression on 72 within-day ranks (champion of a fixed 15-model grid: ridge, boosted trees, MLP)",
+  "inputs": "1-hour TradingView bars to 10:30 ET + daily OHLC, ATR, gaps, SEC earnings dates",
+  "output": "Daily top/bottom-10 shadow list at 10:30 ET with stop (LoD/HoD), expected range, settled at the close",
+  "method_name": "Ridge regression",
+  "inputs_short": "72 intraday + daily ranks",
+  "features": [
+   "Yesterday's return (reversal)",
+   "Opening-range return vs sector",
+   "Opening-range candle (close location)",
+   "Distance from day's high/low (LoD%)",
+   "Opening-range relative volume"
+  ],
+  "output_short": "Daily top/bottom-10 SHADOW list (no orders)",
+  "horizon": "Same day (10:30 ET → close)",
+  "universe": "US stocks ≥ $10M/day and ≥ $5 (~2,300 names), 2023 → (intraday survivorship)"
+ },
+ "perf_class": "ranker",
+ "horizon_sessions": 1,
+ "benchmark": "SPY over the same window (excess labels)",
+ "target_return": null,
+ "status": "validated — NOT FIT (shadow only)",
+ "owner": "Digant",
+ "created": "2026-11-03",
+ "version": "v1",
+ "versions": [
+  {
+   "v": "v1",
+   "date": "2026-11-04",
+   "summary": "Pre-registered build; champion ridge α=100 (10:30 ET) by the dev-IC rule; hold-outs read once: D1h/D1/D0 NOT FIT; V1 range model FIT with conditions; frozen 3-seed all-data refit for shadow scoring",
+   "metrics": {
+    "ic": 0.0148,
+    "ls10_net_bp": -22.81,
+    "range_r2": 0.576
+   }
+  }
+ ],
+ "classification": {
+  "class": "model",
+  "subtype": "ml",
+  "tests": {
+   "estimates_unknown": true,
+   "theory_assumptions": true,
+   "decision_use": false,
+   "fitted_to_data": true
+  },
+  "rationale": "Fitted learner estimating rest-of-day excess returns; rated NOT FIT, so no decision follows — shadow scoring only.",
+  "feeds": [],
+  "review_as_model": false,
+  "override": null
+ },
+ "frequency": {
+  "scoring": "nightly",
+  "scoring_note": "code/run_shadow.sh via launchd com.digant.m030.shadow 07:30 SGT Tue–Sat: gentle TradingView pull → rebuild with the training code → score the 10:30 ET list each session would have produced → settle at the close",
+  "data_refresh": "daily",
+  "retrain": "n/a (none until re-submission; VAL §7 C3)",
+  "revalidation": "6m",
+  "monitoring": "nightly ledger results/shadow/ledger.csv; review after ≥ 60 sessions: a positive rolling LS-10 net with t ≥ 2 triggers a re-look (not capital); a missed night shows as a stale as_of on the page"
+ },
+ "materiality": {
+  "rating": "Low",
+  "rationale": "No capital follows the list (NOT FIT); only paper outcomes at official prints. Re-rated on any re-submission."
+ },
+ "complexity": {
+  "rating": "Medium",
+  "rationale": "Linear champion on ranked intraday + daily features; three decision times, venue-subset intraday bars with an official-open rebuild, and a nightly shadow job."
+ },
+ "cadence": {
+  "retrain_months": null,
+  "revalidate_months": 6,
+  "last_retrain": "2026-11-03",
+  "next_retrain": null,
+  "last_validation": "2026-11-04",
+  "next_validation": null,
+  "overdue": false,
+  "note": "No retrain until re-submission; re-validation after ≥ 120 shadow sessions (~May 2027)."
+ },
+ "links": {
+  "code": "code/",
+  "dev_doc_md": "docs/DEV_M-030_v1.md",
+  "validation_doc_md": "docs/VAL_M-030_v1.md",
+  "github": "https://github.com/Digantdc/intraday-trade-ranker",
+  "evidence": [
+   "SPEC.md",
+   "docs/OWNER_REPORT.md",
+   "results/D1h_holdout.json",
+   "results/D0_realism.json",
+   "results/D2_orb5.json",
+   "results/D1h_range.json",
+   "results/D1h_families.json",
+   "research/LIT_REVIEW.md",
+   "experiments.log"
+  ]
+ },
+ "data_sources": [
+  {
+   "name": "TradingView anonymous chart websocket — 60-min regular bars (Cboe-venue prints), ~3,070 US names, 2023-01 →",
+   "use": "D1h features + labels",
+   "pit": true
+  },
+  {
+   "name": "TradingView 30-min regular + 60-min extended bars, top ~1,500 names, 2025-01 →",
+   "use": "D1 features (incl. pre-market)",
+   "pit": true
+  },
+  {
+   "name": "TradingView 5-min bars, top ~1,500 names, Jun → Oct 2026",
+   "use": "D2 breakout check, entry-timing test",
+   "pit": true
+  },
+  {
+   "name": "Trading Cockpit daily panel (TradingView/IBKR), US 2016 → incl. delisted; benchmarks (SPY, sector ETFs, VIX)",
+   "use": "prior-day features, official gap, universe, context",
+   "pit": true
+  },
+  {
+   "name": "SEC EDGAR earnings ledger (reaction dates)",
+   "use": "earnings reaction-day flag",
+   "pit": true
+  }
+ ],
+ "development": {
+  "purpose": "Rank liquid US stocks for same-day trades after the open and answer which inputs (OHLC shape, ATR, LoD%, chart and candlestick patterns, pre-market gaps) carry intraday information.",
+  "use": "Research and shadow record only (NOT FIT). The V1 range model may size stops and positions.",
+  "business_need": "Owner asked for an ML day-trading model built from TradingView/IBKR data and Cockpit metrics.",
+  "data_inputs": "TradingView intraday bars (60/30/5-min, Cboe-venue prints) + Cockpit daily panel + SEC earnings ledger.",
+  "methodology": "Pre-registered (hashed) spec; walk-forward with a fixed 15-model grid (ridge, XGBoost, HistGB, MLP); champion by dev IC; one-time hold-outs; cost-aware long/short books; matched rule baselines.",
+  "how_built": "code/build_d1.py + features_daily.py → wf_d1.py (dev/holdout/families/range/refit); D0 via build_d0.py/wf_d0.py/holdout_d0.py; realism tests d0_realism.py; published-rule check d2_orb5.py.",
+  "assumptions": [
+   "Cboe-venue prints are tradable prices for ≥ $10M/day names (bounded by stop variants)",
+   "Tier costs 2–12 bp/side + $0.0035/share (understated; sensitivity ×1.5/×2 shown)",
+   "Official open rebuilt as previous last print × (1 + official gap); exact except ex-dividend days",
+   "No borrow fee on intraday shorts; Reg SHO 201 names flagged"
+  ],
+  "limitations": [
+   "Intraday history 2023 → only, survivors only",
+   "Hourly/30-min bars; 5-min only for ~72 sessions"
+  ],
+  "testing": "Independent replication (row set, labels, IC, books exact), perturbation (no same-session lookahead), next-session placebo, entry-delay and cost sensitivity.",
+  "period": {
+   "train": "2023-01→2025-12",
+   "test": "2026-01→2026-10"
+  },
+  "performance": {
+   "headline": [
+    [
+     "Hold-out IC 10:30 ET (2026, 209 sessions)",
+     "+0.015, NW t 1.8"
+    ],
+    [
+     "Hold-out LS-10 net 10:30 ET",
+     "−22.8 bp/day, t −3.9; gross −3.8"
+    ],
+    [
+     "Open-print model LS-10 net (2025-07→2026-10)",
+     "+26.7 bp/day at the print; +6.8 at 09:35; −27.7 at 10:30"
+    ],
+    [
+     "10:00 ET model LS-10 net (2026-04→10)",
+     "−9.8 bp/day, t −1.0"
+    ],
+    [
+     "Published 5-min breakout (72 sessions)",
+     "−28.9 to −2.0 bp/day"
+    ],
+    [
+     "Range model R² (hold-out, 10:30 ET)",
+     "0.576 vs 0.555 ATR + opening range"
+    ]
+   ]
+  },
+  "features": {
+   "count": 72,
+   "families": 19,
+   "top": [
+    "r1",
+    "rel_sec",
+    "or_clv",
+    "hod_atr",
+    "rest_mean20"
+   ]
+  },
+  "summary": {
+   "verdict": "NOT FIT: no intraday direction edge survives costs at 09:30, 10:00 or 10:30 ET in pre-registered hold-outs; the range model is a modestly sharper ATR for stops and size.",
+   "evidence": [
+    {
+     "label": "10:30 ET LS-10 net, hold-out 2026",
+     "value": "−22.8 bp/day",
+     "vs": "gross −3.8 · R1 −14.9 · R2 −16.2 · R3 −13.6"
+    },
+    {
+     "label": "Daily IC, hold-out 2026",
+     "value": "+0.015 (t 1.8)",
+     "vs": "dev 2023–25 +0.019 (t 2.9)"
+    },
+    {
+     "label": "Open-print edge by entry time",
+     "value": "+24.7 → +6.8 bp",
+     "vs": "open → 09:35 on the same 64 sessions; 10:30 −27.7"
+    },
+    {
+     "label": "Published 5-min breakout, 72 sessions",
+     "value": "−28.9 to −2.0 bp",
+     "vs": "conservative vs optimistic fills"
+    },
+    {
+     "label": "Range model R², hold-out",
+     "value": "0.576",
+     "vs": "ATR% + opening range 0.555; 9/10 months better"
+    }
+   ],
+   "caveats": [
+    "Cboe-venue intraday bars; survivorship 2023 →",
+    "Cost model understated (results only worsen)"
+   ]
+  }
+ },
+ "validation": {
+  "date": "2026-11-04",
+  "validator": "Independent lane (own code under validation/, nothing imported from code/) + developer re-analysis of its saved outputs",
+  "rating": "NOT FIT (D1h/D1/D0 direction rankers) · FIT WITH CONDITIONS (V1 range model, stops/size only)",
+  "rating_book": "NOT FIT",
+  "reliance": "The 10:30 ET score may be relied on only as evidence of a small cross-sectional IC (+0.015, t 1.8 in 2026). It must not choose trades. V1 may set stop distance and position size, never direction.",
+  "conditions": [
+   {
+    "id": "C1",
+    "text": "Shadow scoring only; no orders."
+   },
+   {
+    "id": "C2",
+    "text": "V1 for stops/size only; suspend if it trails the ATR baseline two months running."
+   },
+   {
+    "id": "C3",
+    "text": "Re-submission needs ≥ 120 shadow sessions, a consolidated intraday feed and a new hashed pre-registration."
+   }
+  ],
+  "observations": [
+   {
+    "id": "F-01",
+    "severity": "High",
+    "text": "D0 edge exists only at the official open print (gone by 09:35)"
+   },
+   {
+    "id": "F-02",
+    "severity": "High",
+    "text": "D1h and D1 lose money after costs in the hold-out; gross ≈ 0"
+   },
+   {
+    "id": "F-03",
+    "severity": "Medium",
+    "text": "Intraday bars are Cboe-venue prints (volume subset; first print ≠ official open)"
+   },
+   {
+    "id": "F-04",
+    "severity": "Medium",
+    "text": "Survivorship: delisted names absent intraday 2023 →"
+   },
+   {
+    "id": "F-05",
+    "severity": "Medium",
+    "text": "Cost model understates IBKR fees"
+   },
+   {
+    "id": "F-06",
+    "severity": "Low",
+    "text": "Rolling baselines use 20 rows, not 20 sessions"
+   },
+   {
+    "id": "F-07",
+    "severity": "Low",
+    "text": "Perturbation test design artefact (closed)"
+   },
+   {
+    "id": "F-08",
+    "severity": "Low",
+    "text": "R1 is a 60-min breakout, not the published 5-min rule"
+   }
+  ],
+  "counts": {
+   "high": 2,
+   "medium": 3,
+   "low": 3
+  },
+  "summary": {
+   "verdict": "NOT FIT for trading; replication exact, no leakage found; the range model is fit for stop/size guidance only.",
+   "top_findings": [
+    "F-01 open-print bounce, not a tradable edge",
+    "F-02 net negative after costs at 10:00 and 10:30 ET",
+    "F-03 Cboe-venue intraday bars (bounded, not removed)"
+   ]
+  },
+  "open_high": 0,
+  "open_medium": 2
+ },
+ "artifacts": {
+  "spec": "SPEC.md",
+  "experiments_log": "experiments.log",
+  "holdout": "results/D1h_holdout.json",
+  "dev": "results/D1h_dev.json",
+  "families": "results/D1h_families.json",
+  "range": "results/D1h_range.json",
+  "realism": "results/D0_realism.json",
+  "breakout": "results/D2_orb5.json"
+ },
+ "outputs": {
+  "source": "results/shadow/picks_latest.csv",
+  "ranking_column": "score",
+  "screen_column": null,
+  "thesis_column": null,
+  "top_n": 20,
+  "basket_k": 10,
+  "full_url": "#intraday",
+  "columns": [
+   {
+    "key": "side",
+    "label": "Side"
+   },
+   {
+    "key": "symbol",
+    "label": "Symbol"
+   },
+   {
+    "key": "score",
+    "label": "Score",
+    "fmt": "0.000"
+   },
+   {
+    "key": "p_dec",
+    "label": "Price 10:30 ET",
+    "fmt": "0.00"
+   },
+   {
+    "key": "exp_range_pct",
+    "label": "Exp. range %",
+    "fmt": "0.0"
+   },
+   {
+    "key": "or_rvol",
+    "label": "OR RVOL",
+    "fmt": "0.0"
+   },
+   {
+    "key": "net_bp",
+    "label": "Outcome bp (net)",
+    "fmt": "0"
+   }
+  ],
+  "full_columns": [],
+  "stamp": {
+   "files": [
+    "results/shadow/latest.json"
+   ],
+   "key": "as_of"
+  },
+  "shadow_lists": null,
+  "outputs_note": "SHADOW list — validated NOT FIT, no orders. The 10:30 ET list each session would have produced, rebuilt nightly after the close and settled at the official close."
+ },
+ "outputs_note": "SHADOW list — validated NOT FIT, no orders."
+}

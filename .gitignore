@@ -1,0 +1,14 @@
+# raw/derived data and models stay local (see DATA_MANIFEST.md)
+data/
+models/
+results/*.parquet
+results/d0_wf/
+results/shadow/picks_*.csv
+state/
+launchd/
+validation/*.parquet
+__pycache__/
+*.pyc
+.DS_Store
+validation/out/perturb/
+results/site/*.mock.json

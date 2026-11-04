@@ -1,0 +1,47 @@
+2026-11-03 01:00:47 PREREG frozen: 304462e0b4cf4741
+2026-11-03 09:56:42 D0 PROTOCOL dataset=data/d0_dataset.parquet rows=4,247,485 2016-07-06..2026-10-30 (build_d0.py; add_earnings decision_et=09:30 fix) | dev 2016-07-06..2025-06-30 | 15 expanding half-year test folds 2018H1..2025H1, train = sessions < (last session before test start) [1-session embargo] | label y_rg = per-day rank-gauss of y_oc_x | trees: 46 raw + 46 per-day ranks; ridge/mlp: 46 ranks (NaN->0.5; market-family ranks = 0.5 constant) | metrics on raw y_oc_x: IC = daily Spearman; LS10 = top10-bottom10 per $1 long + $1 short, net of 2 x cost_bp per leg (tier_cost_bp) | selection = highest mean daily IC over all dev test days; candidates within 0.002 -> lowest complexity tuple (leaf/param budget, then stronger regularisation) | seed 1 in the grid
+2026-11-03 09:56:42 D0 GRID-CANDIDATE ridge_a1 {family=ridge, alpha=1, complexity=(47, -1, 0)}
+2026-11-03 09:56:42 D0 GRID-CANDIDATE ridge_a10 {family=ridge, alpha=10, complexity=(47, -10, 0)}
+2026-11-03 09:56:42 D0 GRID-CANDIDATE ridge_a100 {family=ridge, alpha=100, complexity=(47, -100, 0)}
+2026-11-03 09:56:42 D0 GRID-CANDIDATE xgb_d3_e0.03_m50 {family=xgb, max_depth=3, eta=0.03, min_child_weight=50, complexity=(2400, -50, 0.03)}
+2026-11-03 09:56:42 D0 GRID-CANDIDATE xgb_d3_e0.03_m200 {family=xgb, max_depth=3, eta=0.03, min_child_weight=200, complexity=(2400, -200, 0.03)}
+2026-11-03 09:56:42 D0 GRID-CANDIDATE xgb_d3_e0.1_m50 {family=xgb, max_depth=3, eta=0.1, min_child_weight=50, complexity=(2400, -50, 0.1)}
+2026-11-03 09:56:42 D0 GRID-CANDIDATE xgb_d3_e0.1_m200 {family=xgb, max_depth=3, eta=0.1, min_child_weight=200, complexity=(2400, -200, 0.1)}
+2026-11-03 09:56:42 D0 GRID-CANDIDATE xgb_d5_e0.03_m50 {family=xgb, max_depth=5, eta=0.03, min_child_weight=50, complexity=(9600, -50, 0.03)}
+2026-11-03 09:56:42 D0 GRID-CANDIDATE xgb_d5_e0.03_m200 {family=xgb, max_depth=5, eta=0.03, min_child_weight=200, complexity=(9600, -200, 0.03)}
+2026-11-03 09:56:42 D0 GRID-CANDIDATE xgb_d5_e0.1_m50 {family=xgb, max_depth=5, eta=0.1, min_child_weight=50, complexity=(9600, -50, 0.1)}
+2026-11-03 09:56:42 D0 GRID-CANDIDATE xgb_d5_e0.1_m200 {family=xgb, max_depth=5, eta=0.1, min_child_weight=200, complexity=(9600, -200, 0.1)}
+2026-11-03 09:56:42 D0 GRID-CANDIDATE hgb_d3 {family=hgb, max_depth=3, lr=0.05, complexity=(800, 0, 0)}
+2026-11-03 09:56:42 D0 GRID-CANDIDATE hgb_dNone {family=hgb, max_depth=None, lr=0.05, complexity=(3100, 0, 0)}
+2026-11-03 09:56:42 D0 GRID-CANDIDATE mlp_a0.0001 {family=mlp, alpha=0.0001, complexity=(5121, -0.0001, 0)}
+2026-11-03 09:56:42 D0 GRID-CANDIDATE mlp_a0.01 {family=mlp, alpha=0.01, complexity=(5121, -0.01, 0)}
+2026-11-03 09:56:42 D0 GRID-FIXED xgb: 300 rounds, subsample 0.8, colsample_bytree 0.8, hist, reg:squarederror | hgb: sklearn defaults (max_iter 100, 31 leaves, early_stopping auto) lr 0.05 | mlp: (64,32) relu adam batch 1024 max_iter 30 early_stopping (10% val, 3 no-change) [SPEC leaves these unset; chosen for runtime] | ridge: sklearn Ridge
+2026-11-03 09:56:42 D0 TIMING-PILOT frac=0.25 (fixed-seed session subsample 20261103) fold 2025H1: ridge_a10, hgb_d3, hgb_dNone, mlp_a0.0001, xgb_d3_e0.1_m50, xgb_d5_e0.03_m50 -> extrapolate grid runtime (linear in rows)
+2026-11-03 10:00:34 D0 GRID-RUN frac=0.40: training SESSIONS subsampled with fixed seed 20261103 (identical subsample for every candidate and fold; test folds always use every session). Reason: full grid est. ~209 min > ~90 min budget (pilot 52.3 min at 0.25). 15 candidates x 15 folds = 225 fits, seed 1. Log state/d0_wf.log; results results/d0_wf/grid/<cand>/f<k>.parquet
+2026-11-03 18:04:30 D1h dev grid launch: sub_frac=0.5 (fixed seed 7, identical sessions for all 15 candidates; full grid ~100 min at 3 threads) — champion is refit on ALL dev data
+2026-11-03 18:04:35 D1h dev grid start: 15 candidates x 9 folds, feats=72, sub_frac=0.5
+2026-11-03 18:08:03 D0 SELECT champion=xgb_d5_e0.03_m200 ic_mean=+0.0439 (best +0.0439; tied ['xgb_d5_e0.03_m50', 'xgb_d5_e0.03_m200'])
+2026-11-03 18:13:06 D0b lane D0b launches holdout_d0.py as built (champion fixed in results/d0_dev_selection.json: xgb_d5_e0.03_m200); no code changes; log state/d0_holdout.log
+2026-11-03 18:13:07 D0 HOLDOUT-READ champion=xgb_d5_e0.03_m200 trained on ALL dev rows, seeds 1-3 (mean score); period 2025-07-01..2026-10-30; S6 reading (pre-declared): placebo = day-t scores vs the same names' NEXT-session y_oc_x, pass iff |NW t| < 2 for BOTH the LS10 gross and the daily IC, AND the timing audit passes
+2026-11-03 18:48:37 D1h dev grid done: champion ridge {'alpha': 100} IC +0.0194
+2026-11-03 20:25:01 D1h HOLD-OUT READ (once): champion ridge {'alpha': 100}, 209 sessions
+2026-11-03 20:26:35 D1 (30r, 10:00 ET) dev grid launch: sub_frac=1.0 (dataset small), threads 3
+2026-11-03 20:26:38 D1 dev grid start: 15 candidates x 9 folds, feats=76, sub_frac=1.0
+2026-11-03 20:26:48 D1h hold-out stage RE-RUN after a reporting crash (best-rule tracker initialised at -9 bp; every rule was below it). Champion, seeds, features and data unchanged; scores identical by construction.
+2026-11-03 20:26:56 D1h HOLD-OUT READ (once): champion ridge {'alpha': 100}, 209 sessions
+2026-11-03 20:27:12 D0 FAMILY-KO champion=xgb_d5_e0.03_m200 folds=['2019H1', '2020H2', '2022H1', '2023H2', '2025H1'] frac=0.4 runs=['_seed2', 'ohlc_shape', 'atr', 'candles', 'chart_patterns', 'gap', 'earnings', 'momentum_rs', 'ma_dist', 'volume', 'clientele', 'market']
+2026-11-03 20:28:27 D1h hold-out done: IC +0.0148 t 1.83, LS10 -22.81 bp t -3.9, FIT=False
+2026-11-03 20:28:39 D1h range model V1 start (hold-out read once)
+2026-11-03 20:29:10 D1h HOLD-OUT: IC +0.0148 t 1.83; LS10 net -22.81 bp t -3.90; S1-S5 fail, S6 pass -> NOT FIT. D0 realism: entry 09:35 IC 0.024 (+6.8bp), 10:30 IC -0.002 (-27.7bp). D2 ORB5 72 sessions: -28.9 (cons) / -2.0 (opt) bp/day.
+2026-11-03 20:30:23 D1h range V1 done: R2 0.576 vs naive 0.555, pass=True
+2026-11-03 20:30:32 D1h family study start (dev only)
+2026-11-03 20:44:56 D1h family study done
+2026-11-03 20:48:37 D1h production refit through 2026-10-30 (1,841,804 rows) for shadow scoring
+2026-11-03 22:02:34 D1 dev grid done: champion xgb {'max_depth': 3, 'eta': 0.1, 'min_child_weight': 50} IC +0.0296
+2026-11-04 18:15:25 D1 (10:00 ET) hold-out read once: champion xgb d3 eta0.1 mcw50 (dev IC +0.0296 t 4.4, LS10 -5.8bp); then range V1
+2026-11-04 18:15:30 D1 HOLD-OUT READ (once): champion xgb {'max_depth': 3, 'eta': 0.1, 'min_child_weight': 50}, 148 sessions
+2026-11-04 18:16:22 D1 hold-out done: IC +0.0134 t 1.09, LS10 -9.83 bp t -1.03, FIT=False
+2026-11-04 18:16:25 D1 range model V1 start (hold-out read once)
+2026-11-04 18:16:38 D1 range V1 done: R2 0.581 vs naive 0.563, pass=False
+2026-11-04 18:19:38 D1 (10:00 ET) family study (dev only; adds the pre-market family the owner asked about)
+2026-11-04 18:19:41 D1 family study start (dev only)

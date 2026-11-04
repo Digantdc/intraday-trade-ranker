@@ -1,0 +1,10 @@
+{
+ "clean_scrambled_sessions": 3,
+ "rows": 366,
+ "features_checked": 72,
+ "features_changed": {
+  "rest_mean20": 5
+ },
+ "labels_changed_share": 1.0,
+ "verdict": "FAIL"
+}

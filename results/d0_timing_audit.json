@@ -1,0 +1,589 @@
+{
+ "test_sessions": [
+  "2016-09-15",
+  "2018-03-07",
+  "2020-03-16",
+  "2022-06-13",
+  "2025-07-01",
+  "2026-10-29"
+ ],
+ "n_names": 201,
+ "features": [
+  {
+   "feature": "clv1",
+   "family": "ohlc_shape",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "body1",
+   "family": "ohlc_shape",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "upwick1",
+   "family": "ohlc_shape",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "lowwick1",
+   "family": "ohlc_shape",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "rng1_atr",
+   "family": "ohlc_shape",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "clv_mean5",
+   "family": "ohlc_shape",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "atr_pct",
+   "family": "atr",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "rv20",
+   "family": "atr",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "atr_ratio_5_20",
+   "family": "atr",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "c_doji",
+   "family": "candles",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "c_hammer",
+   "family": "candles",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "c_star",
+   "family": "candles",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "c_bull_engulf",
+   "family": "candles",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "c_bear_engulf",
+   "family": "candles",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "c_inside",
+   "family": "candles",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "c_nr7",
+   "family": "candles",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "c_marubozu",
+   "family": "candles",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "brk20",
+   "family": "chart_patterns",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "dist20h_atr",
+   "family": "chart_patterns",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "dist20l_atr",
+   "family": "chart_patterns",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "compress5_20",
+   "family": "chart_patterns",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "flag_proxy",
+   "family": "chart_patterns",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "higher_lows",
+   "family": "chart_patterns",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "gap",
+   "family": "gap",
+   "timing": "O[t] (open print) + bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "gap_atr",
+   "family": "gap",
+   "timing": "O[t] (open print) + bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "gap_x",
+   "family": "gap",
+   "timing": "O[t] (open print) + bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "e_rxn",
+   "family": "earnings",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "e_days_since",
+   "family": "earnings",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "e_gap_rxn",
+   "family": "earnings",
+   "timing": "O[t] (open print) + bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "r1",
+   "family": "momentum_rs",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "r5",
+   "family": "momentum_rs",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "r20",
+   "family": "momentum_rs",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "r60",
+   "family": "momentum_rs",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "r120",
+   "family": "momentum_rs",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "ma20_atr",
+   "family": "ma_dist",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "ma50_atr",
+   "family": "ma_dist",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "ma200_atr",
+   "family": "ma_dist",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "dist52wh",
+   "family": "ma_dist",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "rvol1",
+   "family": "volume",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "log_dv20",
+   "family": "volume",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "on_mean20",
+   "family": "clientele",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "id_mean20",
+   "family": "clientele",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "spy_gap",
+   "family": "market",
+   "timing": "O[t] (open print) + bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "spy_r1",
+   "family": "market",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "vix",
+   "family": "market",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "vix_chg1",
+   "family": "market",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "dv20",
+   "family": "size/cost",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  },
+  {
+   "feature": "px",
+   "family": "size/cost",
+   "timing": "bars <= t-1",
+   "A": true,
+   "B": true,
+   "C": true,
+   "D": true,
+   "pass": true
+  }
+ ],
+ "all_pass": true,
+ "sanity": {
+  "A_label_changed": true,
+  "C_label_changed": true,
+  "B_gap_changed": true,
+  "D_spy_gap_changed": true
+ },
+ "earnings_placement_offset_sessions": {
+  "after_close": {
+   "0": 2635,
+   "-1": 2,
+   "-2": 1
+  },
+  "before_open": {
+   "0": 1625
+  },
+  "during_market": {
+   "1": 312
+  }
+ },
+ "hand_trace": [
+  {
+   "symbol": "AAPL",
+   "date": "2026-10-29",
+   "gap": {
+    "hand": 0.012128,
+    "dataset": 0.012128,
+    "match": true
+   },
+   "y_oc": {
+    "hand": 0.002615,
+    "dataset": 0.002615,
+    "match": true
+   },
+   "y_oc_x": {
+    "hand": 0.001874,
+    "dataset": 0.001874,
+    "match": true
+   },
+   "spy_gap": {
+    "hand": -0.004558,
+    "dataset": -0.004558,
+    "match": true
+   },
+   "px": {
+    "hand": 343.83,
+    "dataset": 343.829987,
+    "match": true
+   },
+   "clv1": {
+    "hand": 0.084699,
+    "dataset": 0.084699,
+    "match": true
+   }
+  },
+  {
+   "symbol": "AAPL",
+   "date": "2019-05-15",
+   "gap": {
+    "hand": -0.012668,
+    "dataset": -0.012668,
+    "match": true
+   },
+   "y_oc": {
+    "hand": 0.024964,
+    "dataset": 0.024964,
+    "match": true
+   },
+   "y_oc_x": {
+    "hand": 0.012641,
+    "dataset": 0.012641,
+    "match": true
+   },
+   "spy_gap": {
+    "hand": -0.006387,
+    "dataset": -0.006387,
+    "match": true
+   },
+   "px": {
+    "hand": 45.127892,
+    "dataset": 45.127892,
+    "match": true
+   },
+   "clv1": {
+    "hand": 0.757577,
+    "dataset": 0.757577,
+    "match": true
+   }
+  }
+ ],
+ "notes": [
+  "calendar: make_panel drops session dates with < 50% of the centred 21-date median name count (holiday artefacts) -- affects which dates exist, not feature values",
+  "universe mask requires the day-t close (label availability) -- standard evaluation filter",
+  "earnings: offset 0 = flagged on the ledger reaction session; 1 = moved to the next session (during_market filings at a 09:30 decision, fix 2026-11-03)"
+ ],
+ "runtime_s": 39.2
+}

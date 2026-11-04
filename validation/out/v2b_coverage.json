@@ -1,0 +1,52 @@
+{
+ "holdout_sessions": 209,
+ "validator_rows": 478074,
+ "developer_rows": 478074,
+ "both": 478074,
+ "only_validator": 0,
+ "only_developer": 0,
+ "only_validator_examples": [],
+ "only_developer_reasons": {
+  "incomplete_cboe": 0,
+  "px_dv_fail": 0,
+  "no_validator_row": 0
+ },
+ "panel_holes": {
+  "eligible_complete_cboe_name_days": 480346,
+  "hole_name_days": 2018,
+  "hole_share_pct": 0.42,
+  "hole_symbols": 76,
+  "hole_days_by_month": {
+   "2026-07": 23,
+   "2026-08": 503,
+   "2026-09": 768,
+   "2026-10": 724
+  },
+  "median_abs_cboe_gap_hole_pct": 0.8680662464146227,
+  "median_abs_cboe_gap_nonhole_pct": 0.7000000000000117,
+  "share_abs_gap_gt5pct_hole": 5.153617443012884,
+  "share_abs_gap_gt5pct_nonhole": 1.9507534578782761,
+  "median_abs_or_ret_hole_pct": 1.227051471425189,
+  "median_abs_or_ret_nonhole_pct": 0.9366695774362777,
+  "worst_symbols": {
+   "AHCO": 63,
+   "REZI": 63,
+   "LMB": 62,
+   "UTI": 61,
+   "LASR": 60,
+   "TEAM": 60,
+   "TENX": 59,
+   "SION": 59,
+   "ABCL": 59,
+   "MNST": 58
+  }
+ },
+ "qa_bad": {
+  "share_pct": 0.26732263206114537,
+  "n": 1278,
+  "share_when_abs_gap_gt5pct": 0.9614368726888537,
+  "share_when_abs_gap_lt1pct": 0.2530988591328641,
+  "share_of_abs_gap_gt10pct_rows_excluded": 1.8458197611292075,
+  "n_abs_gap_gt10pct": 1842
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "n_sample": 1000,
+ "n_symbols": 814,
+ "tz_rule_vs_zoneinfo_mismatches": 0,
+ "missing": 0,
+ "incomplete_by_validator": 0,
+ "fields": {
+  "y": {
+   "kind": "abs",
+   "n_compared": 1000,
+   "nan_mismatch": 0,
+   "max_diff": 1.8906022392073396e-07,
+   "p99_diff": 1.4544099017910205e-07,
+   "n_over_tol": 0
+  },
+  "gap": {
+   "kind": "abs",
+   "n_compared": 1000,
+   "nan_mismatch": 0,
+   "max_diff": 1.504117208561695e-08,
+   "p99_diff": 1.7471921787137737e-09,
+   "n_over_tol": 0
+  },
+  "or_ret": {
+   "kind": "abs",
+   "n_compared": 1000,
+   "nan_mismatch": 0,
+   "max_diff": 1.8530663292715133e-07,
+   "p99_diff": 1.5102535284583495e-07,
+   "n_over_tol": 0
+  },
+  "r5": {
+   "kind": "abs",
+   "n_compared": 999,
+   "nan_mismatch": 0,
+   "max_diff": 2.402379362109741e-08,
+   "p99_diff": 6.714213158787172e-09,
+   "n_over_tol": 0
+  },
+  "atr_pct": {
+   "kind": "rel",
+   "n_compared": 1000,
+   "nan_mismatch": 0,
+   "max_diff": 0.016230898856799368,
+   "p99_diff": 0.0001577920575908482,
+   "n_over_tol": 11
+  },
+  "lod_atr": {
+   "kind": "rel",
+   "n_compared": 1000,
+   "nan_mismatch": 0,
+   "max_diff": 0.015971607144732388,
+   "p99_diff": 0.00021363508195934873,
+   "n_over_tol": 22
+  },
+  "or_rvol": {
+   "kind": "rel",
+   "n_compared": 997,
+   "nan_mismatch": 3,
+   "max_diff": 1.0427305869752492,
+   "p99_diff": 0.35785849666923836,
+   "n_over_tol": 50
+  },
+  "p_dec": {
+   "kind": "rel",
+   "n_compared": 1000,
+   "nan_mismatch": 0,
+   "max_diff": 5.702888090409724e-08,
+   "p99_diff": 5.253250572562625e-08,
+   "n_over_tol": 0
+  },
+  "c_close": {
+   "kind": "rel",
+   "n_compared": 1000,
+   "nan_mismatch": 0,
+   "max_diff": 5.691808496815135e-08,
+   "p99_diff": 5.2435704044041933e-08,
+   "n_over_tol": 0
+  },
+  "prev_c_off": {
+   "kind": "rel",
+   "n_compared": 1000,
+   "nan_mismatch": 0,
+   "max_diff": 5.6479173122201024e-08,
+   "p99_diff": 5.243658766279499e-08,
+   "n_over_tol": 0
+  },
+  "or_rvol_devdef": {
+   "kind": "rel",
+   "n_compared": 997,
+   "max_diff": 8.301599761918659e-08,
+   "n_over_tol": 0,
+   "nan_mismatch": 0
+  }
+ },
+ "or_rvol_spec_vs_dev_def": {
+  "share_differ_gt_1pct": 0.04914744232698094,
+  "median_ratio": 0.9999999999096116
+ }
+}

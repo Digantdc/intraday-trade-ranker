@@ -1,0 +1,251 @@
+{
+ "decision": "D1h",
+ "feats": [
+  "clv1",
+  "body1",
+  "upwick1",
+  "lowwick1",
+  "rng1_atr",
+  "clv_mean5",
+  "atr_pct",
+  "rv20",
+  "atr_ratio_5_20",
+  "c_doji",
+  "c_hammer",
+  "c_star",
+  "c_bull_engulf",
+  "c_bear_engulf",
+  "c_inside",
+  "c_nr7",
+  "c_marubozu",
+  "brk20",
+  "dist20h_atr",
+  "dist20l_atr",
+  "compress5_20",
+  "flag_proxy",
+  "higher_lows",
+  "gap",
+  "gap_atr",
+  "gap_x",
+  "e_rxn",
+  "e_days_since",
+  "e_gap_rxn",
+  "r1",
+  "r5",
+  "r20",
+  "r60",
+  "r120",
+  "ma20_atr",
+  "ma50_atr",
+  "ma200_atr",
+  "dist52wh",
+  "rvol1",
+  "log_dv20",
+  "on_mean20",
+  "id_mean20",
+  "spy_gap",
+  "spy_r1",
+  "vix",
+  "vix_chg1",
+  "or_ret",
+  "or_ret_atr",
+  "or_rng_atr",
+  "or_clv",
+  "or_body",
+  "or_upw",
+  "or_loww",
+  "or_rvol",
+  "lod_atr",
+  "hod_atr",
+  "lod_pct",
+  "gap_i",
+  "gap_filled",
+  "gap_hold",
+  "vwap_dist_atr",
+  "rel_or",
+  "rel_sec",
+  "spy_or_ret",
+  "qqq_or_ret",
+  "iwm_or_ret",
+  "spy_on_or",
+  "vix_or_chg",
+  "sec_or_ret",
+  "or_breadth",
+  "rest_mean20",
+  "or_v_dollar"
+ ],
+ "sub_frac": 0.5,
+ "folds": [
+  "2023Q4",
+  "2024Q1",
+  "2024Q2",
+  "2024Q3",
+  "2024Q4",
+  "2025Q1",
+  "2025Q2",
+  "2025Q3",
+  "2025Q4"
+ ],
+ "models": [
+  {
+   "kind": "ridge",
+   "params": {
+    "alpha": 1
+   },
+   "ic_mean": 0.019321391352281416,
+   "ic_t": 2.8567848612709716,
+   "ls10_bp": -15.007614612579346
+  },
+  {
+   "kind": "ridge",
+   "params": {
+    "alpha": 10
+   },
+   "ic_mean": 0.019322973419104467,
+   "ic_t": 2.8573315976238365,
+   "ls10_bp": -14.463407834370932
+  },
+  {
+   "kind": "ridge",
+   "params": {
+    "alpha": 100
+   },
+   "ic_mean": 0.019354871543786775,
+   "ic_t": 2.8697035864864606,
+   "ls10_bp": -14.300351884629992
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "max_depth": 3,
+    "eta": 0.03,
+    "min_child_weight": 50
+   },
+   "ic_mean": 0.01863821580749543,
+   "ic_t": 2.657707947830694,
+   "ls10_bp": -14.068449444240994
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "max_depth": 3,
+    "eta": 0.03,
+    "min_child_weight": 200
+   },
+   "ic_mean": 0.018443510951296673,
+   "ic_t": 2.5943838118793465,
+   "ls10_bp": -13.506807963053385
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "max_depth": 3,
+    "eta": 0.1,
+    "min_child_weight": 50
+   },
+   "ic_mean": 0.015374263561846766,
+   "ic_t": 2.910154318620357,
+   "ls10_bp": -18.204728894763523
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "max_depth": 3,
+    "eta": 0.1,
+    "min_child_weight": 200
+   },
+   "ic_mean": 0.014254902731596587,
+   "ic_t": 2.3596996485815454,
+   "ls10_bp": -16.149510542551678
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "max_depth": 5,
+    "eta": 0.03,
+    "min_child_weight": 50
+   },
+   "ic_mean": 0.015733625242745426,
+   "ic_t": 2.5426176333928883,
+   "ls10_bp": -15.526053296195137
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "max_depth": 5,
+    "eta": 0.03,
+    "min_child_weight": 200
+   },
+   "ic_mean": 0.015752940390032978,
+   "ic_t": 2.367101241786717,
+   "ls10_bp": -13.235857221815321
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "max_depth": 5,
+    "eta": 0.1,
+    "min_child_weight": 50
+   },
+   "ic_mean": 0.009922247954567543,
+   "ic_t": 2.526632654826261,
+   "ls10_bp": -15.684708595275879
+  },
+  {
+   "kind": "xgb",
+   "params": {
+    "max_depth": 5,
+    "eta": 0.1,
+    "min_child_weight": 200
+   },
+   "ic_mean": 0.010508569274265201,
+   "ic_t": 1.953924598003127,
+   "ls10_bp": -15.23716632525126
+  },
+  {
+   "kind": "hgb",
+   "params": {
+    "max_depth": 3
+   },
+   "ic_mean": 0.01952308085445072,
+   "ic_t": 2.641459819981495,
+   "ls10_bp": -14.01087956958347
+  },
+  {
+   "kind": "hgb",
+   "params": {
+    "max_depth": null
+   },
+   "ic_mean": 0.013828610866733251,
+   "ic_t": 2.1787231028089478,
+   "ls10_bp": -12.776524358325535
+  },
+  {
+   "kind": "mlp",
+   "params": {
+    "alpha": 0.0001
+   },
+   "ic_mean": 0.007737878052124213,
+   "ic_t": 1.5181190606499921,
+   "ls10_bp": -14.143469015757242
+  },
+  {
+   "kind": "mlp",
+   "params": {
+    "alpha": 0.01
+   },
+   "ic_mean": 0.008732258889163283,
+   "ic_t": 1.7414299384003467,
+   "ls10_bp": -14.673705127504137
+  }
+ ],
+ "champion": {
+  "kind": "ridge",
+  "params": {
+   "alpha": 100
+  },
+  "ic_mean": 0.019354871543786775,
+  "ic_t": 2.8697035864864606,
+  "ls10_bp": -14.300351884629992
+ }
+}
