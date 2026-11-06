@@ -45,7 +45,7 @@ def names():
 def next_update():
     now = dt.datetime.now(SG)
     for k in range(0, 8):
-        d = (now + dt.timedelta(days=k)).replace(hour=7, minute=30, second=0, microsecond=0)
+        d = (now + dt.timedelta(days=k)).replace(hour=10, minute=30, second=0, microsecond=0)
         if d > now and d.isoweekday() in (2, 3, 4, 5, 6):   # Tue-Sat SGT = after US Mon-Fri sessions
             return d.isoformat()
     return None
@@ -92,7 +92,9 @@ def ledger():
     p = RES / "shadow" / "ledger.csv"
     if not p.exists():
         return None
-    led = pd.read_csv(p, parse_dates=["date"]).sort_values("date")
+    led = pd.read_csv(p)
+    led["date"] = pd.to_datetime(led["date"], format="mixed").dt.normalize()
+    led = led.drop_duplicates("date", keep="last").sort_values("date")
     ix = pd.DatetimeIndex(led.date)
     books = []
     for bid, col in (("LS-10", "ls10_net"), ("Long-10", "long10_net"), ("Short-10", "short10_net")):

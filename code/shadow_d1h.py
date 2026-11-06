@@ -87,7 +87,9 @@ def main():
     meta = json.load(open(ROOT / "models" / "D1h_production.json"))
     feats = meta["feats"]
     ledger_p = SH / "ledger.csv"
-    led = pd.read_csv(ledger_p, parse_dates=["date"]) if ledger_p.exists() else pd.DataFrame(columns=["date"])
+    led = pd.read_csv(ledger_p) if ledger_p.exists() else pd.DataFrame(columns=["date"])
+    if len(led):
+        led["date"] = pd.to_datetime(led["date"], format="mixed").dt.normalize()
     done = set(led.date) if len(led) else set()
     df = pd.read_parquet(ROOT / "data" / "d1h_dataset.parquet")
     df = df[(df.date >= GO_LIVE) & (df.qa_bad == 0)]
@@ -119,8 +121,11 @@ def main():
         rows.append(dict(date=pd.Timestamp(d).date(), ls10_net=0.5 * (ln + sn), long10_net=ln, short10_net=sn, ic=ic,
                          n_universe=len(day)))
         log(f"{pd.Timestamp(d).date()}: LS10 net {0.5*(ln+sn)*1e4:+.1f} bp, IC {ic:+.3f}, universe {len(day)}")
-    led = pd.concat([led, pd.DataFrame(rows)], ignore_index=True) if len(led) else pd.DataFrame(rows)
-    led.to_csv(ledger_p, index=False)
+    new = pd.DataFrame(rows)
+    new["date"] = pd.to_datetime(new["date"])
+    led = pd.concat([led, new], ignore_index=True) if len(led) else new
+    led = led.drop_duplicates("date", keep="last").sort_values("date")
+    led.assign(date=led.date.dt.strftime("%Y-%m-%d")).to_csv(ledger_p, index=False)   # ISO dates only
     last = pd.read_csv(SH / f"picks_{rows[-1]['date']}.csv")
     hub = last.assign(net_bp=(last.net * 1e4).round(1))
     hub.insert(0, "rank", hub.groupby("side").cumcount() + 1)

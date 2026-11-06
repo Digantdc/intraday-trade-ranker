@@ -15,9 +15,9 @@ state/PREREG.sha256 (unchanged; verified 2026-11-04). Mac clock may be IST or SG
 - [x] P6 hub: card 0 errors (surface Model Hub ▸ Outputs, conditions dated) · engine run → mrm_models.json 41 entries
 - [x] P7 deployed 2026-11-04 (deployment aa0ac6bc; `bin/cockpit deploy verify` OK) — live #intraday + #mrm/M-030
 - [x] P7 GitHub Digantdc/intraday-trade-ranker (private) pushed; cockpit 96a8d9a; model-risk-platform cceeba6
-- [ ] P8 (owner) install the shadow job; from ~2027-05 (≥ 120 shadow sessions) first shadow review → docs/MON_M-030_*.md
-## Owner steps
-- Install the nightly shadow job (auto-mode blocked persistence):
-  `cp launchd/com.digant.m030.shadow.plist ~/Library/LaunchAgents/ && launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.digant.m030.shadow.plist`
-  then `python3 ../sp500-dashboard/ops/launchd_tz_sync.py` (plist written in SGT)
-- `wrangler login` if the deploy reports expired auth
+- [x] P8 shadow job INSTALLED 2026-11-06 with owner approval: launchd com.digant.m030.shadow 10:30 SGT Tue–Sat (moved from
+      07:30 to clear the morning close refresh); registered with ops/launchd_tz_sync.py; first launchd run 2026-11-06 11:37
+- [ ] P9 from ~2027-05 (≥ 120 shadow sessions) first shadow review → docs/MON_M-030_*.md
+## Operations
+- Pause: `touch state/SHADOW_OFF` · remove: `launchctl bootout gui/$(id -u)/com.digant.m030.shadow`
+- Logs: state/shadow.log (one line per step), state/shadow_stdout.log, state/launchd_shadow.out

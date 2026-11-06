@@ -52,7 +52,7 @@ price after the print, by which time the snap-back has happened.
 - The `#intraday` page on markets.digantdc.com: verdict, a nightly **shadow list** (what the model would have picked
   at 10:30 ET, with outcomes — not trade signals), the input matrix, the backtest and the sources.
 - Model Hub card M-030. Repo: Digantdc/intraday-trade-ranker (private).
-- The nightly shadow job runs at 07:30 SGT, Tue–Sat. Kill switch: `touch state/SHADOW_OFF`.
+- The nightly shadow job runs at 10:30 SGT, Tue–Sat (after the platform's morning close refresh). Kill switch: `touch state/SHADOW_OFF`.
 
 ## Caveats
 - **Data feed:** TradingView's free intraday bars are Cboe-only trades (about 10–15% of US volume). I rebuilt official

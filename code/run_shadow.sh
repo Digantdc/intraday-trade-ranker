@@ -1,5 +1,5 @@
 #!/bin/bash
-# M-030 SHADOW run — launchd com.digant.m030.shadow (07:30 SGT Tue-Sat = after the US Mon-Fri session and the cockpit
+# M-030 SHADOW run — launchd com.digant.m030.shadow (10:30 SGT Tue-Sat = after the US Mon-Fri session and after the cockpit
 # close refresh). SHADOW — NOT FIT — no orders. Gentle TradingView pull (3 sockets, abort on 429/ban) -> rebuild the
 # D1h dataset with the training code -> score new sessions with the frozen production models -> refresh the page data.
 # Kill switch: touch state/SHADOW_OFF   ·   remove: launchctl bootout gui/$(id -u)/com.digant.m030.shadow

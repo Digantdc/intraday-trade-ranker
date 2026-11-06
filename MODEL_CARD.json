@@ -66,7 +66,7 @@
  },
  "frequency": {
   "scoring": "nightly",
-  "scoring_note": "code/run_shadow.sh via launchd com.digant.m030.shadow 07:30 SGT Tue–Sat: gentle TradingView pull → rebuild with the training code → score the 10:30 ET list each session would have produced → settle at the close",
+  "scoring_note": "code/run_shadow.sh via launchd com.digant.m030.shadow 10:30 SGT Tue–Sat (after the morning close refresh): gentle TradingView pull → rebuild with the training code → score the 10:30 ET list each session would have produced → settle at the close",
   "data_refresh": "daily",
   "retrain": "n/a (none until re-submission; VAL §7 C3)",
   "revalidation": "6m",
