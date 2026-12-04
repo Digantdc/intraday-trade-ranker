@@ -237,8 +237,14 @@ def main():
         dd = pd.read_parquet(ds, columns=["symbol", "date"])
         keep = set(dd[dd.date >= dd.date.max() - pd.Timedelta(days=30)].symbol) | set(CONTEXT)
         symmap = {k: v for k, v in symmap.items() if k in keep}
-    if (STATE / "PULL_BANNED").exists() and not a.force:
-        raise SystemExit(f"PULL_BANNED present ({(STATE / 'PULL_BANNED').read_text().strip()}) — wait, then pass --force")
+    ban = STATE / "PULL_BANNED"
+    if ban.exists() and not a.force:
+        # TradingView IP bans lift within hours; a sentinel that never expires stranded the feed (2026-12-04).
+        age_h = (time.time() - ban.stat().st_mtime) / 3600
+        if age_h < 18:
+            raise SystemExit(f"PULL_BANNED present ({ban.read_text().strip()}, {age_h:.1f} h old) — cools off at 18 h, or pass --force")
+        log(f"PULL_BANNED is {age_h:.1f} h old (>= 18 h cool-off) — retiring it and pulling")
+        ban.replace(STATE / "PULL_BANNED.prev")
     if a.limit:
         symmap = dict(list(symmap.items())[: a.limit])
     if a.top:                                       # most liquid N stocks + all context instruments
