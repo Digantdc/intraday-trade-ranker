@@ -46,7 +46,7 @@ def next_update():
     now = dt.datetime.now(SG)
     for k in range(0, 8):
         d = (now + dt.timedelta(days=k)).replace(hour=10, minute=30, second=0, microsecond=0)
-        if d > now and d.isoweekday() in (2, 3, 4, 5, 6):   # Tue-Sat SGT = after US Mon-Fri sessions
+        if d > now and d.isoweekday() == 6:   # Saturdays: the weekly run scores the whole US week (weekly since 2026-12-05)
             return d.isoformat()
     return None
 
